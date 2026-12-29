@@ -1,0 +1,52 @@
+classDiagram
+    direction TB
+    class Register {
+        +Register(pricing, clock)
+        +setPricing(pricing) void
+        +addItem(item, quantity) void
+        +currentLines() List~OrderLine~
+        +checkout(customerId) Order
+    }
+    class PricingStrategy {
+        <<interface>>
+        +discountCents(lines) long
+    }
+    class Campaigns {
+        +none()$ PricingStrategy
+        +perItem(category, centsPerItem)$ PricingStrategy
+        +threeForTwo(category)$ PricingStrategy
+        +happyHour(clock)$ PricingStrategy
+    }
+    class StudentDiscount {
+        +discountCents(lines) long
+    }
+    class BestOf {
+        +BestOf(strategies...)
+        +discountCents(lines) long
+    }
+    class PricingDecorator {
+        <<abstract>>
+        #PricingDecorator(inner)
+    }
+    class OnlyBetween {
+        +OnlyBetween(inner, start, end, clock)
+        +discountCents(lines) long
+    }
+    class MaxDiscount {
+        +MaxDiscount(inner, maxCents)
+        +discountCents(lines) long
+    }
+    class DoubleDiscount {
+        +DoubleDiscount(inner)
+        +discountCents(lines) long
+    }
+    Register --> "1" PricingStrategy : pricing
+    Campaigns ..> PricingStrategy
+    PricingStrategy <|.. StudentDiscount
+    PricingStrategy <|.. BestOf
+    BestOf o--> "0..*" PricingStrategy : strategies
+    PricingStrategy <|.. PricingDecorator
+    PricingDecorator --> "1" PricingStrategy : inner
+    PricingDecorator <|-- OnlyBetween
+    PricingDecorator <|-- MaxDiscount
+    PricingDecorator <|-- DoubleDiscount

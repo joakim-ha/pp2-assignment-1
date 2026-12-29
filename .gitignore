@@ -1,0 +1,8 @@
+# Kompilerat (Maven och IntelliJ)
+target/
+out/
+*.class
+
+# IntelliJ
+.idea/
+*.iml

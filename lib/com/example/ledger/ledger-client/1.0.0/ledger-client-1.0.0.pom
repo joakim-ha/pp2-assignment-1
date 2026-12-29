@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example.ledger</groupId>
+    <artifactId>ledger-client</artifactId>
+    <version>1.0.0</version>
+    <name>Ledger Client</name>
+    <description>Client library for the Ledger bookkeeping system.</description>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.build.outputTimestamp>2027-01-01T00:00:00Z</project.build.outputTimestamp>
+        <docs.dir>${project.build.directory}</docs.dir>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <doctitle>Ledger Client ${project.version}</doctitle>
+                    <windowtitle>Ledger Client ${project.version}</windowtitle>
+                    <bottom>Ledger Client ${project.version}</bottom>
+                    <locale>en_US</locale>
+                    <outputDirectory>${docs.dir}</outputDirectory>
+                    <notimestamp>true</notimestamp>
+                    <notree>true</notree>
+                    <noindex>true</noindex>
+                    <nohelp>true</nohelp>
+                    <additionalOptions>
+                        <additionalOption>--no-fonts</additionalOption>
+                    </additionalOptions>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

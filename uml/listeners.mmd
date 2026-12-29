@@ -1,0 +1,33 @@
+classDiagram
+    direction TB
+    class Register {
+        +checkout(customerId) Order
+        +addListener(listener) void
+        +removeListener(listener) void
+    }
+    class OrderListener {
+        <<interface>>
+        +orderCompleted(order) void
+    }
+    class ReceiptPrinter {
+        +ReceiptPrinter(out)
+        +orderCompleted(order) void
+    }
+    class StampCard {
+        +orderCompleted(order) void
+        +stamps(customerId) int
+        +freeDrinks(customerId) int
+    }
+    class LedgerAdapter {
+        +LedgerAdapter(ledger)
+        +orderCompleted(order) void
+    }
+    class LedgerClient {
+        +post(date, reference, sales, discount) void
+        +entries() List~LedgerEntry~
+    }
+    Register --> "0..*" OrderListener : listeners
+    OrderListener <|.. ReceiptPrinter
+    OrderListener <|.. StampCard
+    OrderListener <|.. LedgerAdapter
+    LedgerAdapter --> "1" LedgerClient : ledger

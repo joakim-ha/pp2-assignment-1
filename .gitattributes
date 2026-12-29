@@ -1,0 +1,2 @@
+# Git får inte ändra radslut i det färdiga biblioteket, för då stämmer inte Mavens kontrollsummor.
+lib/** -text
